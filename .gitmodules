@@ -1,0 +1,3 @@
+[submodule "SUDGI"]
+	path = Vendor/SUDGI
+	url = https://github.com/SUD-GLOBAL/sud-gi-ios.git
