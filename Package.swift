@@ -13,7 +13,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/SUD-GLOBAL/sud-core-ios.git", exact: "3.1.0"),
+        .package(url: "https://github.com/SUD-GLOBAL/sud-core-ios.git", exact: "3.2.0"),
         .package(url: "https://github.com/CoderMJLee/MJExtension.git", .upToNextMinor(from: "3.4.1")),
         .package(url: "https://github.com/SDWebImage/SDWebImage.git", from: "5.12.2")
     ],
@@ -57,14 +57,8 @@ let package = Package(
             sources: ["Masonry"],
             publicHeadersPath: "."
         ),
-        .binaryTarget(
-            name: "SUDGI",
-            path: "Frameworks/SUDGI.xcframework.zip"
-        ),
-        .binaryTarget(
-            name: "libshine_wrapper",
-            path: "Frameworks/libshine_wrapper.xcframework"
-        ),
-        .binaryTarget(name: "shine", path: "Frameworks/shine.xcframework")
+        .binaryTarget(name: "SUDGI", url: "https://nexus.sud.center/repository/ios/3.x/3.2.0/SUDGI-pro/spm/SUDGI.xcframework.zip", checksum: "c71997ecb3921ffe7acdde170270b636f613fe6a8214efffda6a6d35aecd7ee3"),
+        .binaryTarget(name: "libshine_wrapper", url: "https://nexus.sud.center/repository/ios/3.x/3.2.0/SUDGI-pro/spm/libshine_wrapper.xcframework.zip", checksum: "dd54b12b51a25868937da931e4f9efe009e617e7bb3d4c0345a49b18389a96d9"),
+        .binaryTarget(name: "shine", url: "https://nexus.sud.center/repository/ios/3.x/3.2.0/SUDGI-pro/spm/shine.xcframework.zip", checksum: "770f766812fc7bc39aa0a202aa4a6fd2cc751e1049512a7d4d63a6844eecf930")
     ]
 )
