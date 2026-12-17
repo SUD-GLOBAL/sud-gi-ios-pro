@@ -8,6 +8,10 @@ let package = Package(
     products: [
         .library(name: "SUDGI-pro", targets: ["SUDGIIntegration"]),
         .library(
+            name: "SUDGIWrapper-pro",
+            targets: ["SUDGIWrapper", "SUDGIIntegration"]
+        ),
+        .library(
             name: "SUDOPWrappedClientKit-pro",
             targets: ["SUDOPWrappedClientKit", "SUDGIIntegration"]
         )
@@ -25,6 +29,20 @@ let package = Package(
                 "libshine_wrapper",
                 "shine",
                 .product(name: "SUDCore", package: "sud-core-ios")
+            ]
+        ),
+        .target(
+            name: "SUDGIWrapper",
+            dependencies: [
+                "SUDGI",
+                .product(name: "MJExtension", package: "MJExtension")
+            ],
+            path: "Vendor/SUDGI/Sources/SUDGIWrapper",
+            exclude: ["LICENSE"],
+            publicHeadersPath: "include",
+            linkerSettings: [
+                .linkedFramework("UIKit"),
+                .linkedFramework("Foundation")
             ]
         ),
         .target(

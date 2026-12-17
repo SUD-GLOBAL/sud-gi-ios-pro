@@ -14,18 +14,16 @@ The SDK supports arm64 devices and x86_64 simulators. This build has no arm64 si
 
 For a local checkout, initialize its submodules with `git submodule update --init --recursive`. In Xcode, choose **File > Add Package Dependencies… > Add Local…** and select this directory.
 
-- Select `SUDGI-pro` for the SDK.
-- Select `SUDOPWrappedClientKit-pro` to include the wrapper and SDK.
+- Select `SUDGI-pro` for the SDK and use `import SUDGI`.
+- Select `SUDOPWrappedClientKit-pro` for the OpenPaaS wrapper and SDK and use `import SUDOPWrappedClientKit`.
 
-The products bring in `SUDCoreKit` and `SUDReport` from `sud-core-ios` version `3.2.0`. The wrapper source and Masonry are pinned to the standard `sud-gi-ios` tag `3.2.0` through a submodule and compile against the Pro binary.
+All products include `SUDCoreKit` and `SUDReport` 3.2.0 through `sud-core-ios`. Both wrappers use sources from the pinned `Vendor/SUDGI` submodule and link against the Pro SDK.
 
-The import names remain `SUDGI` and `SUDOPWrappedClientKit`:
+### SUDGIWrapper-pro
 
-```swift
-import SUDGI
-// When using the wrapper product:
-import SUDOPWrappedClientKit
-```
+For game state models and callbacks between the app and the game, follow the local checkout steps above to initialize the submodule, then select `SUDGIWrapper-pro`. The published `3.2.0` tag does not include this product.
+
+The product includes the Pro SDK and `MJExtension`. Use `import SUDGIWrapper` in Swift or `@import SUDGIWrapper;` in Objective-C. When migrating from the Plus sample, remove its local wrapper and standard SDK dependencies.
 
 Standard and Pro SDKs use the same module names. Choose one edition per app target.
 

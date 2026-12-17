@@ -14,18 +14,16 @@
 
 使用本地克隆时，先运行 `git submodule update --init --recursive`。在 Xcode 中选择 **File > Add Package Dependencies… > Add Local…**，选中本目录。
 
-- 选择 `SUDGI-pro` 集成 SDK。
-- 选择 `SUDOPWrappedClientKit-pro` 集成包装层及 SDK。
+- 选择 `SUDGI-pro` 集成 SDK，导入 `SUDGI`。
+- 选择 `SUDOPWrappedClientKit-pro` 集成 OpenPaaS 包装层及 SDK，导入 `SUDOPWrappedClientKit`。
 
-两个产品自动引入 `sud-core-ios` 的 `3.2.0`，共用 `SUDCoreKit` 和 `SUDReport`。包装层及 Masonry 通过 submodule 固定复用标准版 `sud-gi-ios` 的 `3.2.0` 源码，并链接 Pro 二进制。
+所有产品都通过 `sud-core-ios` 引入 `SUDCoreKit` 和 `SUDReport` 3.2.0。两套包装层的源码均通过 `Vendor/SUDGI` 子模块复用，并链接 Pro 版 SDK。
 
-导入的模块名仍为 `SUDGI` 和 `SUDOPWrappedClientKit`：
+### SUDGIWrapper-pro
 
-```swift
-import SUDGI
-// 使用包装层产品时：
-import SUDOPWrappedClientKit
-```
+如需处理 App 与游戏之间的状态和回调，请按上方的本地集成步骤初始化子模块，然后选择 `SUDGIWrapper-pro`。已发布的 `3.2.0` 标签不包含此产品。
+
+该产品自动引入 Pro 版 SDK 和 `MJExtension`。Swift 中使用 `import SUDGIWrapper`，Objective-C 中使用 `@import SUDGIWrapper;`。从 Plus 示例迁移时，请移除示例中的本地 Wrapper 和标准版 SDK 依赖。
 
 标准版和 Pro 版使用相同的模块名，每个 App target 选择一个版本。
 
