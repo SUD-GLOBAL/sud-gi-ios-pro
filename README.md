@@ -23,6 +23,8 @@ All products include `SUDCoreKit` and `SUDReport` 3.2.0 through `sud-core-ios`. 
 
 For game state models and callbacks between the app and the game, follow the local checkout steps above to initialize the submodule, then select `SUDGIWrapper-pro`. The published `3.2.0` tag does not include this product.
 
+Pro uses the same MIT-licensed `SUDGIWrapper` source code as the standard edition. See `Vendor/SUDGI/Sources/SUDGIWrapper/LICENSE`. The SDK binaries and third-party dependencies retain their own license terms.
+
 The product includes the Pro SDK and `MJExtension`. Use `import SUDGIWrapper` in Swift or `@import SUDGIWrapper;` in Objective-C. When migrating from the Plus sample, remove its local wrapper and standard SDK dependencies.
 
 Standard and Pro SDKs use the same module names. Choose one edition per app target.

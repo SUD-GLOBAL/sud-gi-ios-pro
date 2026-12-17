@@ -23,6 +23,8 @@
 
 如需处理 App 与游戏之间的状态和回调，请按上方的本地集成步骤初始化子模块，然后选择 `SUDGIWrapper-pro`。已发布的 `3.2.0` 标签不包含此产品。
 
+Pro 版复用标准版的 `SUDGIWrapper` 源码，采用 MIT 许可证，详见 `Vendor/SUDGI/Sources/SUDGIWrapper/LICENSE`。SDK 二进制及第三方依赖各自适用其原有许可条款。
+
 该产品自动引入 Pro 版 SDK 和 `MJExtension`。Swift 中使用 `import SUDGIWrapper`，Objective-C 中使用 `@import SUDGIWrapper;`。从 Plus 示例迁移时，请移除示例中的本地 Wrapper 和标准版 SDK 依赖。
 
 标准版和 Pro 版使用相同的模块名，每个 App target 选择一个版本。
